@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemilihan Ketua Organisasi Ma As'adiyah Lapai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-container {
+            margin-bottom: 1.5rem;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            color: #ffcc00;
+            margin-bottom: 0.5rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #1e3c72;
+            border-left: 5px solid #ffcc00;
+            padding-left: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: #2a5298;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .timeline-date {
+            background: #2a5298;
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            min-width: 180px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .timeline-content {
+            background: #f0f7ff;
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            margin-left: 1.5rem;
+            flex: 1;
+            border-left: 3px solid #ffcc00;
+        }
+        
+        .timeline-content h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+        
+        .criteria-list, .organizations-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .criteria-card, .org-card {
+            background: #f0f7ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 4px solid #2a5298;
+            transition: all 0.3s ease;
+        }
+        
+        .org-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .criteria-card h3, .org-card h3 {
+            color: #1e3c72;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .criteria-card i, .org-card i {
+            margin-right: 10px;
+            color: #ffcc00;
+        }
+        
+        .org-logo {
+            font-size: 2.5rem;
+            color: #2a5298;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #2a5298, #1e3c72);
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(42, 82, 152, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(42, 82, 152, 0.4);
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-whatsapp:hover {
+            background: linear-gradient(to right, #128C7E, #25D366);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-card {
+            flex: 1;
+            min-width: 250px;
+            background: #f0f7ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .contact-card i {
+            font-size: 2rem;
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-card h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-card p {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .note {
+            background: #fff8e1;
+            border-left: 4px solid #ffcc00;
+            padding: 1.2rem;
+            margin-top: 2rem;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-text {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: white;
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 99;
+            border-left: 4px solid #25D366;
+        }
+        
+        .whatsapp-float:hover + .whatsapp-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            color: #ffcc00;
+            margin-bottom: 1rem;
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-date {
+                margin-bottom: 0.8rem;
+                min-width: auto;
+            }
+            
+            .timeline-content {
+                margin-left: 0;
+            }
+            
+            .criteria-list, .organizations-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.7rem;
+            }
+            
+            .whatsapp-text {
+                bottom: 80px;
+                right: 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-vote-yea"></i>
+            </div>
+            <h1>PEMILIHAN KETUA ORGANISASI</h1>
+            <p class="subtitle">Ma As'adiyah Lapai - Tahun 2026</p>
+            <p class="subtitle">"Membangun Organisasi yang Berkualitas dan Berakhlak Mulia"</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="section">
+            <h2><i class="fas fa-calendar-alt"></i> Linimasa Pemilihan Ketua Organisasi</h2>
+            <p>Berikut adalah jadwal lengkap proses pemilihan ketua organisasi Ma As'adiyah Lapai yang akan dilaksanakan secara serentak:</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Selasa, 20/01/2026</div>
+                    <div class="timeline-content">
+                        <h3>Pengisian Formulir Calon kandidat</h3>
+                        <p>Calon ketua dan wakil ketua organisasi dapat mengisi formulir pendaftaran yang  link dibawah.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Rabu - Kamis, 22-23/01/2026</div>
+                    <div class="timeline-content">
+                        <h3>Penutupan pendaftaran</h3>
+                        <p>Formulir yang telah diisi akan diterima oleh panitia dan pendaftaran paling lambat Kamis, 23 Januari 2026.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Senin, 26/01/2026</div>
+                    <div class="timeline-content">
+                        <h3>Pemaparan Visi-Misi</h3>
+                        <p>Setiap kandidat akan memaparkan visi dan misi mereka di hadapan seluruh anggota organisasi.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Selasa - Rabu, 27-28/01/2026</div>
+                    <div class="timeline-content">
+                        <h3>Minggu Tenang</h3>
+                        <p>Masa tenang untuk memberikan kesempatan kepada anggota mempertimbangkan pilihan tanpa adanya kampanye aktif.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Kamis, 29/01/2026</div>
+                    <div class="timeline-content">
+                        <h3>Pemilihan Serentak & Perhitungan Suara</h3>
+                        <p>Pemungutan suara akan dilaksanakan secara serentak diikuti dengan perhitungan suara secara transparan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-sitemap"></i> Organisasi di Ma As'adiyah Lapai</h2>
+            <p>Ma As'adiyah Lapai memiliki beberapa organisasi yang aktif dalam berbagai kegiatan. Berikut adalah daftar organisasi yang ada:</p>
+            
+            <div class="organizations-list">
+                <div class="org-card">
+                    <div class="org-logo">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>OSIM</h3>
+                    <p><strong>Organisasi Siswa Intra Madrasah</strong></p>
+                    <p>Organisasi utama yang mewadahi seluruh kegiatan siswa dan menjadi perwakilan resmi siswa di lingkungan madrasah.</p>
+                </div>
+                
+                <div class="org-card">
+                    <div class="org-logo">
+                        <i class="fas fa-first-aid"></i>
+                    </div>
+                    <h3>PMR</h3>
+                    <p><strong>Palang Merah Remaja</strong></p>
+                    <p>Organisasi yang bergerak di bidang kesehatan dan kemanusiaan, melatih anggota dalam pertolongan pertama dan kesiapsiagaan bencana.</p>
+                </div>
+                
+                <div class="org-card">
+                    <div class="org-logo">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>SISPALA</h3>
+                    <p><strong>Siswa Pencinta Alam</strong></p>
+                    <p>Organisasi pencinta alam yang fokus pada kegiatan petualangan, konservasi alam, dan pendidikan lingkungan hidup.</p>
+                </div>
+                
+                <div class="org-card">
+                    <div class="org-logo">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>LDS</h3>
+                    <p><strong>Lembaga Dakwah Sekolah</strong></p>
+                    <p>Organisasi yang mengembangkan kemampuan untuk berbicara didepan umum ( public speaking ) .</p>
+                </div>
+                
+                <div class="org-card">
+                    <div class="org-logo">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>GLS</h3>
+                    <p><strong>Gerakan Literasi Sekolah</strong></p>
+                    <p>Organisasi yang mempromosikan budaya baca dan menulis, mengembangkan minat literasi, serta mengadakan kegiatan terkait literasi.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-list-alt"></i> Kriteria Calon Ketua Organisasi</h2>
+            <p>Calon ketua organisasi Ma As'adiyah Lapai harus memenuhi kriteria sebagai berikut:</p>
+            
+            <div class="criteria-list">
+                <div class="criteria-card">
+                    <h3><i class="fas fa-user-graduate"></i> Kriteria Akademik</h3>
+                    <p>Siswa aktif kelas XI (untuk ketua) dan siswa aktif kelas X (untuk wakil ketua) di Ma As'adiyah Lapai.</p>
+                </div>
+                
+                <div class="criteria-card">
+                    <h3><i class="fas fa-heartbeat"></i> Kesehatan</h3>
+                    <p>Sehat jasmani dan rohani.</p>
+                </div>
+                
+                <div class="criteria-card">
+                    <h3><i class="fas fa-user-check"></i> Akhlak & Kepribadian</h3>
+                    <p>Menjadi teladan dalam sikap, perilaku, dan tutur kata bagi seluruh anggota organisasi.</p>
+                </div>
+                
+                <div class="criteria-card">
+                    <h3><i class="fas fa-book-open"></i> Kemampuan Religius</h3>
+                    <p>Mampu membaca Al-Quran dengan baik dan benar sesuai dengan kaidah tajwid.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-user-plus"></i> Pendaftaran Calon Ketua Organisasi</h2>
+            <p>Bagi siswa yang memenuhi kriteria dan berminat menjadi calon ketua organisasi, dapat mendaftar melalui link berikut:</p>
+            
+            <a href="https://forms.gle/pbidkFwrRtz3DomH7" target="_blank" class="btn">
+                <i class="fas fa-external-link-alt"></i> Daftar Sebagai Calon Ketua & wakil ketua
+            </a>
+            
+            <div class="note">
+                <p><strong>Catatan:</strong> Pastikan semua persyaratan telah dipenuhi sebelum melakukan pendaftaran. Formulir pendaftaran yang tidak lengkap tidak akan diproses.</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-address-book"></i> Kontak Panitia KPUS </h2>
+            <p>Jika ada pertanyaan seputar pemilihan ketua organisasi, dapat menghubungi panitia KPUS (Komisi Pemilihan Umum Siswa) :</p>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>KETUA KPUS</h3>
+                    <p>Muh Haerul</p>
+                    <p><i class="fas fa-phone"></i> 085219363466</p>
+                    <a href="https://wa.me/6285219363466" target="_blank" class="btn btn-whatsapp" style="margin-top: 10px;">
+                        <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+                    </a>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-user"></i>
+                    <h3>KETUA KPUS</h3>
+                    <p>K. M. Miftahul Khair S. A.g</p>
+                    <p><i class="fas fa-phone"></i> 085333339078</p>
+                    <a href="https://wa.me/6285333339078" target="_blank" class="btn btn-whatsapp" style="margin-top: 10px;">
+                        <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+
+                    </a>
+                </div>
+            </div>
+            
+            <div class="note">
+                <p><strong>Informasi:</strong> Panitia KPUS  siap melayani pertanyaan seputar pemilihan pada jam kerja (08.00 - 16.00 WITA).</p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285219363466" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <div class="whatsapp-text">Tanya Panitia KPUS</div>
+    
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-university"></i>
+        </div>
+        <h3>Ma As'adiyah Lapai</h3>
+        <p>Organisasi Siswa yang Berakhlak Mulia dan Berkualitas</p>
+        <p class="copyright">© 2026 Panitia Pemilihan Ketua Organisasi Ma As'adiyah Lapai. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script>
+        // Animasi untuk timeline saat di-scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const orgCards = document.querySelectorAll('.org-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Animasi timeline
+            timelineItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                item.style.transitionDelay = (index * 0.1) + 's';
+                observer.observe(item);
+            });
+            
+            // Animasi kartu organisasi
+            orgCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                card.style.transitionDelay = (index * 0.1) + 's';
+                observer.observe(card);
+            });
+            
+            // Efek hover untuk tombol
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Animasi untuk floating WhatsApp button
+            const whatsappFloat = document.querySelector('.whatsapp-float');
+            setTimeout(() => {
+                whatsappFloat.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    whatsappFloat.style.transform = 'scale(1)';
+                }, 300);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
